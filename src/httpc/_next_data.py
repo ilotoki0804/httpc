@@ -15,7 +15,7 @@ from ._base import logger
 next_f_data = re.compile(r"self\.__next_f\.push\(\[\d+,\s*(.*)\]\)", re.DOTALL)
 # HL, I, "$"가 각각 어떤 역할을 하는지 알려면 https://roy-jung.github.io/250323-react-server-components/ 이 코드 참고
 line_regex = re.compile(r"^\s*(?P<hexdigit>[0-9a-fA-F]+):(?P<data_prefix>[A-Z]*)(?P<data_raw>.*)")
-impared_line_regex = re.compile(r".+>(?P<hexdigit>[0-9a-fA-F]+):(?P<data_prefix>[A-Z]*)(?P<data_raw>.*)")
+impaired_line_regex = re.compile(r".+>(?P<hexdigit>[0-9a-fA-F]+):(?P<data_prefix>[A-Z]*)(?P<data_raw>.*)")
 
 
 class NextData(typing.NamedTuple):
@@ -53,8 +53,8 @@ def extract_next_data(scripts: typing.Iterable[str], prefix_to_ignore: typing.Co
             continue
         matched = line_regex.match(line)
         if not matched:
-            if matched := impared_line_regex.match(line):
-                logger.warning(f"Line {line_no} is impared. retrived {matched['hexdigit']}")
+            if matched := impaired_line_regex.match(line):
+                logger.warning(f"Line {line_no} is impaired. retrieved {matched['hexdigit']}")
             else:
                 # TODO: 형식 완전히 규명해서 이 문제 해결하기
                 # 가끔 raw data가 수신될 때 \n을 포함해서 문제가 생기는 경우가 있음
@@ -74,7 +74,7 @@ def extract_next_data(scripts: typing.Iterable[str], prefix_to_ignore: typing.Co
         except json.JSONDecodeError:
             if warn_not_parsed:
                 logger.warning(f"Failed to parse following data to JSON: {data_raw}")
-            if matched := impared_line_regex.match(data_raw):  # FIXME: 매우 매우 비정상적인 방법. T 타입을 파싱하는 방법을 반드시 찾아낼 것
+            if matched := impaired_line_regex.match(data_raw):  # FIXME: 매우 매우 비정상적인 방법. T 타입을 파싱하는 방법을 반드시 찾아낼 것
                 logger.warning(f"extracted impared data from {matched['hexdigit']}")
                 json_data = json.loads(matched["data_raw"])
                 parsed = True
