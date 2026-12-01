@@ -23,7 +23,7 @@ classifiers = [
 dependencies = [
     'selectolax>=0.3.26; python_version < "3.16"',
     'selectolax[cython]>=0.3.26; python_version >= "3.16"',
-    "httpx2>=2.16.2",
+    "httpx2[http2]>=2.16.2",
 ]
 dynamic = ["version"]
 
